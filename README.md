@@ -12,7 +12,6 @@
 | `images/` | фото товаров |
 | `config.js` | номер WhatsApp, валюта, ссылки на сайты команды, репозиторий для админки |
 | `admin/` | админка: `https://gurgshop.asia/admin/` |
-| `CNAME` | домен для GitHub Pages |
 
 Сборки нет: это обычные файлы, GitHub Pages отдаёт их как есть.
 
@@ -20,7 +19,8 @@
 
 1. Создать репозиторий `gurgshop` (публичный) и загрузить в него эти файлы в ветку `main`.
 2. Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`.
-3. Custom domain: `gurgshop.asia`, затем включить **Enforce HTTPS** (появится после проверки DNS).
+3. Пока домена нет, сайт открывается по адресу `https://anzor-wrestling.github.io/gurgshop/`.
+4. Когда домен куплен и DNS настроен: Custom domain → `gurgshop.asia` → Save, затем включить **Enforce HTTPS**.
 
 ## Домен gurgshop.asia
 
