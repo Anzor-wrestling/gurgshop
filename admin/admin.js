@@ -43,27 +43,89 @@
     setStatus(state.local ? 'Режим просмотра без ключа' : 'Все изменения сохранены', state.local ? '' : 'ok');
   }
 
-  function login(token) {
+  // ---------- Вход по паролю ----------
+  // Ключ GitHub лежит на сайте только в зашифрованном виде (admin/auth.json).
+  // Пароль нигде не хранится: им ключ расшифровывается прямо в браузере (PBKDF2 + AES-GCM).
+  var ITER = 600000;
+  function u8(b64) { return Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }); }
+  function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function deriveKey(pw, salt, iter) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+  function encryptToken(token, pw) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(pw, salt, ITER).then(function (key) {
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(token));
+    }).then(function (ct) { return { v: 1, iter: ITER, salt: b64(salt), iv: b64(iv), data: b64(ct) }; });
+  }
+  function decryptToken(auth, pw) {
+    return deriveKey(pw, u8(auth.salt), auth.iter).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(auth.iv) }, key, u8(auth.data));
+    }).then(function (pt) { return new TextDecoder().decode(pt); });
+  }
+
+  var auth = null;
+  function show(box) { $('pwBox').hidden = box !== 'pw'; $('setupBox').hidden = box !== 'setup'; $('backToPw').hidden = !auth; }
+
+  function useToken(token, remember) {
     state.token = token; state.local = false;
-    $('loginStatus').textContent = 'Проверяю…'; $('loginStatus').className = 'status';
-    gh('products.json').then(function (f) {
-      lsSet(TOKEN_KEY, token);
+    return gh('products.json').then(function (f) {
+      if (remember) lsSet(TOKEN_KEY, token);
       start(JSON.parse(b64decode(f.content)), f.sha);
-    }).catch(function (e) {
-      lsSet(TOKEN_KEY, null);
-      $('loginStatus').textContent = 'Не получилось войти (' + e.message + '). Проверьте ключ.';
-      $('loginStatus').className = 'status err';
     });
   }
 
-  $('loginBtn').onclick = function () { var t = $('token').value.trim(); if (t) login(t); };
-  $('token').onkeydown = function (e) { if (e.key === 'Enter') $('loginBtn').click(); };
-  $('localBtn').onclick = function () {
-    state.local = true;
-    fetch('../products.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) { start(d, null); });
+  function msg(id, text, cls) { $(id).textContent = text; $(id).className = 'status' + (cls ? ' ' + cls : ''); }
+
+  $('loginBtn').onclick = function () {
+    var pw = $('password').value; if (!pw || !auth) return;
+    $('loginBtn').disabled = true; msg('loginStatus', 'Проверяю пароль…');
+    decryptToken(auth, pw).then(function (token) {
+      return useToken(token, $('remember').checked).catch(function (e) {
+        throw new Error('Пароль верный, но ключ GitHub не работает (' + e.message + '). Возможно, у ключа истёк срок: нажмите «Сменить пароль или ключ».');
+      });
+    }, function () { throw new Error('Неверный пароль'); })
+    .catch(function (e) { msg('loginStatus', e.message, 'err'); })
+    .then(function () { $('loginBtn').disabled = false; });
   };
+  $('password').onkeydown = function (e) { if (e.key === 'Enter') $('loginBtn').click(); };
+  $('showSetup').onclick = function (e) { e.preventDefault(); show('setup'); };
+  $('backToPw').onclick = function (e) { e.preventDefault(); show('pw'); };
+
+  $('setupBtn').onclick = function () {
+    var token = $('token').value.trim(), pw = $('newPw').value, pw2 = $('newPw2').value;
+    if (!token) return msg('setupStatus', 'Вставьте ключ GitHub', 'err');
+    if (pw.length < 8) return msg('setupStatus', 'Пароль должен быть не короче 8 символов', 'err');
+    if (pw !== pw2) return msg('setupStatus', 'Пароли не совпадают', 'err');
+    $('setupBtn').disabled = true; msg('setupStatus', 'Проверяю ключ…');
+    state.token = token;
+    var authSha = null;
+    gh('products.json').then(function () {
+      return gh('admin/auth.json').then(function (f) { authSha = f.sha; }, function () {});
+    }, function (e) { throw new Error('Ключ не подходит (' + e.message + ')'); })
+    .then(function () { msg('setupStatus', 'Шифрую и сохраняю…'); return encryptToken(token, pw); })
+    .then(function (enc) {
+      var body = { message: 'Настройка входа в админку', content: b64encode(JSON.stringify(enc, null, 2) + '\n'), branch: G.branch };
+      if (authSha) body.sha = authSha;
+      return gh('admin/auth.json', { method: 'PUT', body: JSON.stringify(body) }).then(function () { auth = enc; });
+    })
+    .then(function () { return useToken(token, true); })
+    .catch(function (e) { msg('setupStatus', e.message, 'err'); })
+    .then(function () { $('setupBtn').disabled = false; });
+  };
+
   $('logout').onclick = function (e) { e.preventDefault(); lsSet(TOKEN_KEY, null); location.reload(); };
-  var saved = lsGet(TOKEN_KEY); if (saved) login(saved);
+
+  var saved = lsGet(TOKEN_KEY);
+  fetch('auth.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) {
+    auth = a && a.data ? a : null;
+    if (saved) {
+      useToken(saved, true).catch(function () { lsSet(TOKEN_KEY, null); show(auth ? 'pw' : 'setup'); });
+    } else show(auth ? 'pw' : 'setup');
+    if (!saved && auth) setTimeout(function () { $('password').focus(); }, 100);
+  });
 
   // ---------- Список ----------
   function imgSrc(p) { return p.image ? (state.newImages[p.image] || ('../' + p.image)) : ''; }

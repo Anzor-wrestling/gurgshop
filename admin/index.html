@@ -26,13 +26,29 @@
 
   <div class="wrap">
     <section class="panel" id="loginPanel">
-      <h2>Вход</h2>
-      <p class="muted" style="margin-bottom:14px">Вставьте ключ доступа GitHub (инструкция в README). Ключ хранится только на этом устройстве, вводить его нужно один раз.</p>
-      <label class="f" for="token">Ключ доступа</label>
-      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" />
-      <button class="btn primary block" id="loginBtn">Войти</button>
-      <button class="btn block" id="localBtn">Посмотреть без ключа</button>
-      <p class="status" id="loginStatus"></p>
+      <div id="pwBox" hidden>
+        <h2>Вход</h2>
+        <label class="f" for="password">Пароль</label>
+        <input type="password" id="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" />
+        <label class="remember"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
+        <button class="btn primary block" id="loginBtn">Войти</button>
+        <p class="status" id="loginStatus"></p>
+        <p class="muted center"><a href="#" id="showSetup">Сменить пароль или ключ</a></p>
+      </div>
+
+      <div id="setupBox" hidden>
+        <h2>Настройка входа</h2>
+        <p class="muted" style="margin-bottom:6px">Делается один раз. Вставьте ключ GitHub (как его получить, написано в README) и придумайте пароль. Ключ сохранится на сайте только в зашифрованном виде, открыть его можно только этим паролем.</p>
+        <label class="f" for="token">Ключ GitHub</label>
+        <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <label class="f" for="newPw">Новый пароль</label>
+        <input type="password" id="newPw" autocomplete="new-password" autocapitalize="off" spellcheck="false" />
+        <label class="f" for="newPw2">Повторите пароль</label>
+        <input type="password" id="newPw2" autocomplete="new-password" autocapitalize="off" spellcheck="false" />
+        <button class="btn primary block" id="setupBtn">Сохранить и войти</button>
+        <p class="status" id="setupStatus"></p>
+        <p class="muted center" id="backToPw" hidden><a href="#">← Назад ко входу</a></p>
+      </div>
     </section>
 
     <div id="editor" hidden>
