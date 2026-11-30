@@ -43,6 +43,44 @@
     document.getElementById('onlyStock').onchange = function (e) { state.onlyStock = e.target.checked; renderGrid(); };
   }
 
+  function orderBtn(p) {
+    return p.inStock
+      ? '<a class="btn-order" target="_blank" rel="noopener" href="' + esc(waLink('Здравствуйте! Хочу заказать: ' + p.name + ' (' + price(p.price) + ').')) + '">' + WA_ICON + '<span>Заказать<span class="long"> в WhatsApp</span></span></a>'
+      : '<a class="btn-order ghost" target="_blank" rel="noopener" href="' + esc(waLink('Здравствуйте! Когда будет в наличии: ' + p.name + '?')) + '">Узнать о поступлении</a>';
+  }
+
+  // Подробная карточка товара (удобно на телефоне: большое фото и описание)
+  var modal = document.getElementById('modal');
+  function openProduct(id) {
+    var p = state.data.products.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    modal.querySelector('.modal-body').innerHTML =
+      '<div class="modal-img"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' +
+      '<span class="badge ' + (p.inStock ? 'in">В наличии' : 'out">Нет в наличии') + '</span></div>' +
+      '<div class="modal-info"><span class="card-cat">' + esc(p.category) + '</span>' +
+      '<h2 class="modal-title">' + esc(p.name) + '</h2>' +
+      '<div class="card-price">' + price(p.price) + '</div>' +
+      (p.description ? '<p class="modal-desc">' + esc(p.description) + '</p>' : '') +
+      '<p class="modal-note">Оплата при получении. Размер и доставку уточним в WhatsApp.</p>' +
+      orderBtn(p) + '</div>';
+    modal.hidden = false; document.body.classList.add('locked');
+    history.pushState({ modal: 1 }, '');
+  }
+  function closeProduct(fromHistory) {
+    if (modal.hidden) return;
+    modal.hidden = true; document.body.classList.remove('locked');
+    if (!fromHistory && history.state && history.state.modal) history.back();
+  }
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) closeProduct(); });
+  window.addEventListener('popstate', function () { closeProduct(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeProduct(); });
+  document.getElementById('grid').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var c = e.target.closest('.card'); if (c) openProduct(c.dataset.id);
+  });
+  document.getElementById('grid').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList.contains('card')) openProduct(e.target.dataset.id);
+  });
+
   function renderGrid() {
     var items = state.data.products.filter(function (p) {
       return (state.cat === 'Все' || p.category === state.cat) && (!state.onlyStock || p.inStock);
@@ -51,10 +89,8 @@
     items.sort(function (a, b) { return (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0); });
     document.getElementById('empty').hidden = items.length > 0;
     document.getElementById('grid').innerHTML = items.map(function (p) {
-      var btn = p.inStock
-        ? '<a class="btn-order" target="_blank" rel="noopener" href="' + esc(waLink('Здравствуйте! Хочу заказать: ' + p.name + ' (' + price(p.price) + ').')) + '">' + WA_ICON + '<span>Заказать<span class="long"> в WhatsApp</span></span></a>'
-        : '<a class="btn-order ghost" target="_blank" rel="noopener" href="' + esc(waLink('Здравствуйте! Когда будет в наличии: ' + p.name + '?')) + '">Узнать о поступлении</a>';
-      return '<article class="card' + (p.inStock ? '' : ' is-out') + '">' +
+      var btn = orderBtn(p);
+      return '<article class="card' + (p.inStock ? '' : ' is-out') + '" data-id="' + esc(p.id) + '" tabindex="0">' +
         '<div class="card-img"><img loading="lazy" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' +
         '<span class="badge ' + (p.inStock ? 'in">В наличии' : 'out">Нет в наличии') + '</span></div>' +
         '<div class="card-body"><span class="card-cat">' + esc(p.category) + '</span>' +

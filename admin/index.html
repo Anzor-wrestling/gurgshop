@@ -2,53 +2,20 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0d0d0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gurg Админ" />
   <title>Gurg Shop | Админка</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
-  <style>
-    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 120px; }
-    .panel { background: var(--card); border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; }
-    .panel h2 { font-size: 22px; margin-bottom: 12px; }
-    .muted { color: var(--muted-foreground); font-size: 14px; }
-    label.f { display: block; font-size: 13px; color: var(--muted-foreground); margin-bottom: 4px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .08em; }
-    input[type=text], input[type=number], input[type=password], textarea, select {
-      width: 100%; background: var(--muted); color: var(--foreground); border: 1px solid var(--border); padding: 10px 12px; font: inherit; font-size: 15px; border-radius: var(--radius);
-    }
-    textarea { resize: vertical; min-height: 60px; }
-    input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
-    .row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); }
-    .row:first-child { border-top: 0; }
-    .thumb { width: 120px; height: 120px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
-    .thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
-    .thumb span { position: absolute; bottom: 0; left: 0; right: 0; background: hsl(0 0% 0% / .65); font-size: 11px; text-align: center; padding: 3px; }
-    .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
-    .fields .full { grid-column: 1 / -1; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-    .btn { padding: 10px 16px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; border: 2px solid var(--border); background: transparent; color: var(--foreground); cursor: pointer; transition: all .2s; }
-    .btn:hover { border-color: var(--primary); }
-    .btn.primary { background: var(--gradient-red); border-color: transparent; }
-    .btn.primary:hover { box-shadow: var(--shadow-glow-red); }
-    .btn.small { padding: 6px 10px; font-size: 12px; }
-    .btn:disabled { opacity: .5; cursor: default; }
-    .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 10px; border: 2px solid var(--border); font-family: var(--font-heading); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; user-select: none; }
-    .switch.on { border-color: var(--secondary); color: var(--secondary); }
-    .switch input { display: none; }
-    .savebar { position: fixed; left: 0; right: 0; bottom: 0; background: hsl(0 0% 8% / .96); border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; z-index: 40; }
-    .status { font-size: 14px; color: var(--muted-foreground); }
-    .status.ok { color: var(--secondary); } .status.err { color: hsl(0 84% 60%); }
-    @media (max-width: 640px) {
-      .row { grid-template-columns: 1fr; }
-      .fields { grid-template-columns: 1fr 1fr; }
-      .fields .name { grid-column: 1 / -1; }
-    }
-  </style>
+  <link rel="stylesheet" href="admin.css" />
 </head>
-<body>
+<body class="admin">
   <header class="header"><div class="container">
     <a href="../" class="logo"><span class="gradient-text-red">GURG</span> SHOP</a>
     <span class="muted">Админка</span>
@@ -57,43 +24,85 @@
   <div class="wrap">
     <section class="panel" id="loginPanel">
       <h2>Вход</h2>
-      <p class="muted" style="margin-bottom:12px">Вставьте ключ доступа GitHub (выдаётся один раз, инструкция в README). Ключ хранится только в этом браузере.</p>
+      <p class="muted" style="margin-bottom:14px">Вставьте ключ доступа GitHub (инструкция в README). Ключ хранится только на этом устройстве, вводить его нужно один раз.</p>
       <label class="f" for="token">Ключ доступа</label>
-      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" />
-      <div class="actions">
-        <button class="btn primary" id="loginBtn">Войти</button>
-        <button class="btn" id="localBtn" title="Изменения можно будет только скачать файлом">Без ключа (проверка)</button>
-      </div>
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button class="btn primary block" id="loginBtn">Войти</button>
+      <button class="btn block" id="localBtn">Посмотреть без ключа</button>
       <p class="status" id="loginStatus"></p>
     </section>
 
     <div id="editor" hidden>
-      <section class="panel">
-        <h2>Категории</h2>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Поиск товара" />
+        <button class="btn primary" id="addBtn"><span class="plus">+</span><span class="hide-xs"> Добавить</span></button>
+      </div>
+      <div class="chips" id="catFilter"></div>
+      <div id="list" class="list"></div>
+
+      <details class="panel cats">
+        <summary>Категории</summary>
         <label class="f" for="cats">Через запятую, в нужном порядке</label>
         <input type="text" id="cats" />
-      </section>
-
-      <section class="panel">
-        <div class="actions" style="justify-content:space-between;margin:0 0 8px">
-          <h2 style="margin:0">Товары</h2>
-          <button class="btn primary" id="addBtn">+ Добавить товар</button>
-        </div>
-        <div id="list"></div>
-      </section>
-
-      <p class="muted">Подсказка: нажмите на фото, чтобы заменить его. После «Сохранить» сайт обновится примерно через 1–2 минуты.</p>
-      <p class="muted" style="margin-top:8px"><a href="#" id="logout" style="text-decoration:underline">Выйти</a></p>
+      </details>
+      <p class="muted center">После «Сохранить» сайт обновится через 1–2 минуты.<br><a href="#" id="logout">Выйти</a></p>
     </div>
   </div>
 
   <div class="savebar" id="savebar" hidden>
-    <span class="status" id="status">Нет несохранённых изменений</span>
-    <button class="btn" id="downloadBtn">Скачать products.json</button>
-    <button class="btn primary" id="saveBtn">Сохранить на сайт</button>
+    <span class="status" id="status"></span>
+    <button class="btn" id="downloadBtn" hidden>Скачать файл</button>
+    <button class="btn primary" id="saveBtn">Сохранить</button>
   </div>
 
-  <input type="file" id="filePick" accept="image/*" hidden />
+  <!-- Карточка редактирования товара -->
+  <div class="sheet-bg" id="sheetBg" hidden></div>
+  <section class="sheet" id="sheet" hidden aria-modal="true" role="dialog">
+    <div class="sheet-head">
+      <button class="btn ghost" id="sheetClose">← Назад</button>
+      <span id="sheetTitle">Товар</span>
+      <button class="btn primary small" id="sheetDone">Готово</button>
+    </div>
+    <div class="sheet-body">
+      <div class="photo" id="photoBox"><img id="photoImg" alt=""><span id="photoHint">Нажмите, чтобы добавить фото</span></div>
+      <div class="photo-btns">
+        <button class="btn" id="camBtn">📷 Сфотографировать</button>
+        <button class="btn" id="galBtn">🖼 Из галереи</button>
+      </div>
+
+      <label class="f" for="fName">Название</label>
+      <input type="text" id="fName" />
+
+      <div class="two">
+        <div>
+          <label class="f" for="fPrice">Цена, ₸</label>
+          <input type="text" id="fPrice" inputmode="numeric" pattern="[0-9]*" />
+        </div>
+        <div>
+          <label class="f" for="fCat">Категория</label>
+          <select id="fCat"></select>
+        </div>
+      </div>
+
+      <label class="f">Наличие</label>
+      <div class="seg" id="fStock">
+        <button data-v="1">✓ В наличии</button>
+        <button data-v="0">✗ Нет в наличии</button>
+      </div>
+
+      <label class="f" for="fDesc">Описание</label>
+      <textarea id="fDesc" rows="3"></textarea>
+
+      <div class="sheet-actions">
+        <button class="btn" id="upBtn">↑ Выше</button>
+        <button class="btn" id="downBtn">↓ Ниже</button>
+        <button class="btn danger" id="delBtn">Удалить</button>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="pickGallery" accept="image/*" hidden />
+  <input type="file" id="pickCamera" accept="image/*" capture="environment" hidden />
   <script src="../config.js"></script>
   <script src="admin.js"></script>
 </body>
