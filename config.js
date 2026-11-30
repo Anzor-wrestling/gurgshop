@@ -6,8 +6,8 @@ window.SHOP_CONFIG = {
   // Репозиторий GitHub, где лежит сайт (нужен админке для сохранения)
   github: { owner: "Anzor-wrestling", repo: "gurgshop", branch: "main" },
   links: [
-    { title: "GURG TEAM", url: "https://gurgteam.asia" },
-    { title: "GFC GURG TEAM", url: "https://gfc.gurgteam.asia" }
+    { title: "Клуб Gurg Team", url: "https://gurgteam.asia" },
+    { title: "Турниры GFC", url: "https://gfc.gurgteam.asia" }
   ],
   instagram: "https://www.instagram.com/anzor_coach_kz/"
 };
