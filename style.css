@@ -37,7 +37,6 @@ img { display: block; max-width: 100%; }
 .logo { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.05em; white-space: nowrap; }
 .nav { display: flex; gap: 24px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; color: var(--muted-foreground); }
 .nav a:hover { color: var(--primary); }
-.nav a::after { content: " ↗"; color: var(--primary); }
 .btn-social { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: var(--muted); border: 1px solid var(--border); transition: all .3s; }
 .btn-social:hover { background: var(--primary); box-shadow: var(--shadow-glow-red); }
 .btn-social svg { width: 22px; height: 22px; fill: currentColor; }
@@ -53,7 +52,6 @@ img { display: block; max-width: 100%; }
 @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 .hero p { color: hsl(0 0% 85%); text-shadow: 0 2px 12px #000; }
 .hero h1 { text-shadow: 0 4px 30px hsl(0 0% 0% / .6); }
-.hero .steps span { background: hsl(0 0% 5% / .7); border: 1px solid var(--border); padding: 8px 14px; backdrop-filter: blur(4px); }
 
 /* Фон всей страницы: красное свечение и тонкие диагональные полосы */
 body { background-color: var(--background);
@@ -67,8 +65,6 @@ main.container { position: relative; }
 @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
 .hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 9vw, 96px); line-height: 1; margin-bottom: 16px; }
 .hero p { color: var(--muted-foreground); font-size: clamp(16px, 2.2vw, 20px); max-width: 640px; margin: 0 auto; }
-.hero .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 32px; margin-top: 28px; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; }
-.hero .steps span b { color: var(--primary); margin-right: 6px; }
 
 /* Filters */
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 40px; }
@@ -140,15 +136,12 @@ body.locked { overflow: hidden; }
   .nav { order: 3; width: calc(100% + 24px); margin: 8px -12px 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); gap: 0; font-size: 13px; }
   .nav a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; color: var(--foreground); }
   .nav a + a { border-left: 1px solid var(--border); }
-  .nav a::after { content: '↗'; color: var(--primary); font-size: 12px; }
   .logo { font-size: 22px; }
   .hero { padding: 56px 0 40px; }
   .hero::before { background-position: center 25%; }
-  .hero .steps span { padding: 6px 12px; }
   body { background-attachment: scroll; }
   .hero h1 { font-size: 48px; margin-bottom: 10px; }
   .hero p { font-size: 15px; }
-  .hero .steps { flex-direction: column; align-items: center; gap: 6px; margin-top: 18px; font-size: 13px; }
 
   /* Категории в одну строку с прокруткой пальцем */
   .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 8px -12px 16px; padding: 4px 12px; scrollbar-width: none; scroll-snap-type: x proximity; }
