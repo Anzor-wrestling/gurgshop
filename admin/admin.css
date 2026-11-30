@@ -100,3 +100,4 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); o
 .sheet-head span { flex: 1; min-width: 0; text-align: center; }
 .photo-btns .btn { gap: 4px; }
 @media (max-width: 360px) { .photo-btns .btn { font-size: 12px; } }
+@media (max-width: 640px) { .toolbar { top: 56px; } }

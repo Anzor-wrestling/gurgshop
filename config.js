@@ -7,7 +7,7 @@ window.SHOP_CONFIG = {
   github: { owner: "Anzor-wrestling", repo: "gurgshop", branch: "main" },
   links: [
     { title: "GURG TEAM", url: "https://gurgteam.asia" },
-    { title: "GFC GURG TEAM", url: "https://gfcgurgteam.asia" }
+    { title: "GFC GURG TEAM", url: "https://gfc.gurgteam.asia" }
   ],
   instagram: "https://www.instagram.com/anzor_coach_kz/"
 };
