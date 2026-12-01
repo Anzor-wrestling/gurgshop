@@ -1,15 +1,100 @@
 {
-  "categories": ["Форма", "Перчатки", "Щитки", "Шлемы"],
+  "categories": [
+    "Форма",
+    "Перчатки",
+    "Щитки",
+    "Шлемы"
+  ],
   "products": [
-    {"id": "forma-white-red", "name": "Форма GURG TEAM бело-красная", "category": "Форма", "price": 25000, "description": "Рашгард и шорты с символикой команды. Размеры уточняйте в WhatsApp.", "image": "images/forma-white-red.webp", "inStock": true},
-    {"id": "forma-black-orange", "name": "Форма GURG TEAM чёрно-оранжевая", "category": "Форма", "price": 25000, "description": "Рашгард и шорты GURG KAZAKHSTAN TEAM. Размеры уточняйте в WhatsApp.", "image": "images/forma-black-orange.webp", "inStock": true},
-    {"id": "gloves-rdx-orange", "name": "Перчатки MMA RDX (IMMAF)", "category": "Перчатки", "price": 18000, "description": "Бело-оранжевые перчатки для MMA, одобрены IMMAF.", "image": "images/gloves-rdx-orange.webp", "inStock": true},
-    {"id": "gloves-venum-white", "name": "Перчатки MMA Venum белые", "category": "Перчатки", "price": 20000, "description": "Перчатки для спарринга MMA.", "image": "images/gloves-venum-white.webp", "inStock": false},
-    {"id": "gloves-black", "name": "Перчатки MMA чёрные", "category": "Перчатки", "price": 12000, "description": "Классические перчатки для MMA с открытыми пальцами.", "image": "images/gloves-black.webp", "inStock": true},
-    {"id": "shin-rdx-blue", "name": "Щитки RDX сине-чёрные (IMMAF)", "category": "Щитки", "price": 16000, "description": "Защита голени и стопы, одобрены IMMAF.", "image": "images/shin-rdx-blue.webp", "inStock": true},
-    {"id": "shin-immaf-red", "name": "Щитки красно-чёрные (IMMAF)", "category": "Щитки", "price": 16000, "description": "Защита голени и стопы, одобрены IMMAF.", "image": "images/shin-immaf-red.webp", "inStock": true},
-    {"id": "shin-venum-white", "name": "Щитки Venum белые", "category": "Щитки", "price": 14000, "description": "Чулочные щитки с защитой стопы.", "image": "images/shin-venum-white.webp", "inStock": false},
-    {"id": "helmet-venum-black", "name": "Шлем Venum чёрный", "category": "Шлемы", "price": 22000, "description": "Боксёрский шлем с закрытыми щеками.", "image": "images/helmet-venum-black.webp", "inStock": true},
-    {"id": "helmet-venum-white", "name": "Шлем Venum бело-чёрный", "category": "Шлемы", "price": 22000, "description": "Боксёрский шлем с закрытыми щеками.", "image": "images/helmet-venum-white.webp", "inStock": true}
+    {
+      "id": "forma-white-red",
+      "name": "Форма GURG TEAM бело-красная",
+      "category": "Форма",
+      "price": 25000,
+      "description": "Рашгард и шорты с символикой команды. Размеры уточняйте в WhatsApp.",
+      "image": "images/forma-white-red.webp",
+      "inStock": true
+    },
+    {
+      "id": "forma-black-orange",
+      "name": "Форма GURG TEAM чёрно-оранжевая",
+      "category": "Форма",
+      "price": 25000,
+      "description": "Рашгард и шорты GURG KAZAKHSTAN TEAM. Размеры уточняйте в WhatsApp.",
+      "image": "images/forma-black-orange.webp",
+      "inStock": true
+    },
+    {
+      "id": "gloves-rdx-orange",
+      "name": "Перчатки MMA RDX (IMMAF)",
+      "category": "Перчатки",
+      "price": 18000,
+      "description": "Бело-оранжевые перчатки для MMA, одобрены IMMAF.",
+      "image": "images/gloves-rdx-orange.webp",
+      "inStock": true
+    },
+    {
+      "id": "gloves-venum-white",
+      "name": "Перчатки MMA Venum белые",
+      "category": "Перчатки",
+      "price": 20000,
+      "description": "Перчатки для спарринга MMA.",
+      "image": "images/gloves-venum-white.webp",
+      "inStock": false
+    },
+    {
+      "id": "gloves-black",
+      "name": "Перчатки MMA чёрные",
+      "category": "Перчатки",
+      "price": 12000,
+      "description": "Классические перчатки для MMA с открытыми пальцами.",
+      "image": "images/gloves-black.webp",
+      "inStock": true
+    },
+    {
+      "id": "shin-rdx-blue",
+      "name": "Щитки RDX сине-чёрные (IMMAF)",
+      "category": "Щитки",
+      "price": 16000,
+      "description": "Защита голени и стопы, одобрены IMMAF.",
+      "image": "images/shin-rdx-blue.webp",
+      "inStock": true
+    },
+    {
+      "id": "shin-immaf-red",
+      "name": "Щитки красно-чёрные (IMMAF)",
+      "category": "Щитки",
+      "price": 16000,
+      "description": "Защита голени и стопы, одобрены IMMAF.",
+      "image": "images/shin-immaf-red.webp",
+      "inStock": true
+    },
+    {
+      "id": "shin-venum-white",
+      "name": "Щитки Venum белые",
+      "category": "Щитки",
+      "price": 14000,
+      "description": "Чулочные щитки с защитой стопы.",
+      "image": "images/shin-venum-white.webp",
+      "inStock": false
+    },
+    {
+      "id": "helmet-venum-black",
+      "name": "Шлем Venum чёрный",
+      "category": "Шлемы",
+      "price": 22000,
+      "description": "Боксёрский шлем с закрытыми щеками.",
+      "image": "images/helmet-venum-black.webp",
+      "inStock": true
+    },
+    {
+      "id": "helmet-venum-white",
+      "name": "Шлем Venum бело-чёрный",
+      "category": "Шлемы",
+      "price": 22000,
+      "description": "Боксёрский шлем с закрытыми щеками.",
+      "image": "images/helmet-venum-white.webp",
+      "inStock": true
+    }
   ]
 }
