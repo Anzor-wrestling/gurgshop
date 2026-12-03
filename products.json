@@ -31,7 +31,7 @@
       "price": 18000,
       "description": "Бело-оранжевые перчатки для MMA, одобрены IMMAF.",
       "image": "images/gloves-rdx-orange.webp",
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "gloves-venum-white",
