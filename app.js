@@ -85,6 +85,8 @@
     var items = state.data.products.filter(function (p) {
       return (state.cat === 'Все' || p.category === state.cat) && (!state.onlyStock || p.inStock);
     });
+    var cnt = document.getElementById('count');
+    if (cnt) { var n = items.length, m = n % 10, mm = n % 100; cnt.textContent = n + ' ' + (m === 1 && mm !== 11 ? 'товар' : (m >= 2 && m <= 4 && (mm < 12 || mm > 14)) ? 'товара' : 'товаров'); }
     // Товары в наличии показываем первыми
     items.sort(function (a, b) { return (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0); });
     document.getElementById('empty').hidden = items.length > 0;
