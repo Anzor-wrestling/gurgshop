@@ -10,7 +10,7 @@
       "id": "forma-white-red",
       "name": "Форма GURG TEAM бело-красная",
       "category": "Форма",
-      "price": 25000,
+      "price": 19000,
       "description": "Рашгард и шорты с символикой команды. Размеры уточняйте в WhatsApp.",
       "image": "images/forma-white-red.webp",
       "inStock": true
@@ -19,7 +19,7 @@
       "id": "forma-black-orange",
       "name": "Форма GURG TEAM чёрно-оранжевая",
       "category": "Форма",
-      "price": 25000,
+      "price": 17000,
       "description": "Рашгард и шорты GURG KAZAKHSTAN TEAM. Размеры уточняйте в WhatsApp.",
       "image": "images/forma-black-orange.webp",
       "inStock": true
@@ -49,7 +49,7 @@
       "price": 12000,
       "description": "Классические перчатки для MMA с открытыми пальцами.",
       "image": "images/gloves-black.webp",
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "shin-rdx-blue",
@@ -58,7 +58,7 @@
       "price": 16000,
       "description": "Защита голени и стопы, одобрены IMMAF.",
       "image": "images/shin-rdx-blue.webp",
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "shin-immaf-red",
@@ -67,7 +67,7 @@
       "price": 16000,
       "description": "Защита голени и стопы, одобрены IMMAF.",
       "image": "images/shin-immaf-red.webp",
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "shin-venum-white",
@@ -85,7 +85,7 @@
       "price": 22000,
       "description": "Боксёрский шлем с закрытыми щеками.",
       "image": "images/helmet-venum-black.webp",
-      "inStock": true
+      "inStock": false
     },
     {
       "id": "helmet-venum-white",
@@ -94,7 +94,7 @@
       "price": 22000,
       "description": "Боксёрский шлем с закрытыми щеками.",
       "image": "images/helmet-venum-white.webp",
-      "inStock": true
+      "inStock": false
     }
   ]
 }
