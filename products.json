@@ -6,6 +6,15 @@
   ],
   "products": [
     {
+      "id": "item-mx9iq4c8",
+      "name": "Рашгард GURG Team",
+      "category": "Форма-GURG Перчатки",
+      "price": 0,
+      "description": "комплект одна шорты +2 футболкипо доступной цене ",
+      "image": "images/item-mx9iqe8e.jpg",
+      "inStock": true
+    },
+    {
       "id": "forma-white-red",
       "name": "Форма GURG TEAM бело-красная",
       "category": "Форма",
