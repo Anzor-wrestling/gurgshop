@@ -52,6 +52,11 @@
     </section>
 
     <div id="editor" hidden>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="products">Товары</button>
+        <button class="tab" data-tab="settings">Настройки сайта</button>
+      </div>
+      <div id="tabProducts">
       <div class="toolbar">
         <input type="search" id="search" placeholder="Поиск товара" />
         <button class="btn primary" id="addBtn"><span class="plus">+</span><span class="hide-xs"> Добавить</span></button>
@@ -64,6 +69,8 @@
         <label class="f" for="cats">Через запятую, в нужном порядке</label>
         <input type="text" id="cats" />
       </details>
+      </div>
+      <div id="tabSettings" hidden></div>
       <p class="muted center">После «Сохранить» сайт обновится через 1–2 минуты.<br><a href="#" id="logout">Выйти</a></p>
     </div>
   </div>
@@ -123,6 +130,7 @@
   <input type="file" id="pickGallery" accept="image/*" hidden />
   <input type="file" id="pickCamera" accept="image/*" capture="environment" hidden />
   <script src="../config.js"></script>
+  <input type="file" id="pickBg" accept="image/*" hidden />
   <script src="admin.js"></script>
 </body>
 </html>

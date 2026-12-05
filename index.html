@@ -27,20 +27,23 @@
     <div class="container">
       <a href="./" class="logo"><span class="text-red">GURG</span> SHOP</a>
       <nav class="nav" id="nav"></nav>
-      <a class="btn-social" id="headerWa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+      <div class="head-actions">
+        <button class="btn-cart" id="headerCart" aria-label="Корзина"><span class="cart-ico"></span><span class="cart-num" id="headerCount" hidden>0</span></button>
+        <a class="btn-social" id="headerWa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <span class="tag">Экипировка Gurg Team</span>
-      <h1><span class="text-red">GURG</span> SHOP</h1>
-      <p>Форма, перчатки, щитки и шлемы. Заказ в WhatsApp, оплата при получении.</p>
+      <span class="tag" id="heroTag"></span>
+      <h1><span class="text-red" id="heroT1"></span> <span id="heroT2"></span></h1>
+      <p id="heroText"></p>
     </div>
   </section>
 
   <main class="container">
-    <div class="section-title"><h2>Каталог</h2><span class="count" id="count"></span></div>
+    <div class="section-title"><h2 id="catalogTitle">Каталог</h2><span class="count" id="count"></span></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Здесь пока пусто.</p>
@@ -50,7 +53,7 @@
     <div class="container">
       <span class="brand">GURG TEAM · SHOP</span>
       <div class="links" id="footerLinks"></div>
-      <small>© <span id="year"></span> Оплата при получении. Онлайн-оплаты нет.</small>
+      <small>© <span id="year"></span> <span id="footerText"></span></small>
     </div>
   </footer>
 
@@ -60,6 +63,35 @@
       <div class="modal-body"></div>
     </div>
   </div>
+
+  <!-- Корзина -->
+  <button class="cartbar" id="cartbar" hidden>
+    <span class="cb-left"><span class="cart-ico"></span><span id="cbCount"></span></span>
+    <span class="cb-sum" id="cbSum"></span>
+    <span class="cb-go">Оформить →</span>
+  </button>
+
+  <div class="drawer-bg" id="drawerBg" hidden></div>
+  <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Корзина">
+    <div class="drawer-head">
+      <h2>Корзина</h2>
+      <button class="modal-close" id="drawerClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+      <div id="cartForm">
+        <label class="cf" for="cName">Ваше имя</label>
+        <input type="text" id="cName" autocomplete="name" placeholder="Например, Арман" />
+        <label class="cf" for="cNote">Комментарий: размеры, доставка</label>
+        <textarea id="cNote" rows="3" placeholder="Например: форма размер M, заберу в зале"></textarea>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="total"><span>Итого</span><b id="cartTotal"></b></div>
+      <button class="btn-order" id="sendOrder"></button>
+      <button class="link-btn" id="clearCart">Очистить корзину</button>
+    </div>
+  </aside>
 
   <a class="fab" id="fab" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"></a>
 

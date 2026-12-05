@@ -39,7 +39,8 @@
     $('loginPanel').hidden = true; $('editor').hidden = false; $('savebar').hidden = false;
     $('saveBtn').hidden = state.local; $('downloadBtn').hidden = !state.local;
     $('cats').value = (data.categories || []).join(', ');
-    render();
+    data.settings = data.settings || {};
+    render(); renderSettings();
     setStatus(state.local ? 'Режим просмотра без ключа' : 'Все изменения сохранены', state.local ? '' : 'ok');
   }
 
@@ -250,6 +251,116 @@
   }
   $('pickGallery').onchange = onPick; $('pickCamera').onchange = onPick;
 
+
+  // ---------- Настройки сайта ----------
+  var D = window.SHOP_CONFIG.defaults;
+  function sv(k) { var st = state.data.settings || {}; return st[k] != null ? st[k] : D[k]; }
+  function setS(k, v) { state.data.settings[k] = v; markDirty(); updatePreview(); }
+  var ACCENTS = ['#e31b1b', '#ff6a00', '#f5c02e', '#1f8cff', '#16a34a', '#ffffff'];
+  var BGS = ['#0b0b0b', '#000000', '#141414', '#1a1010', '#0f1420'];
+
+  function field(k, label, type, hint) {
+    var v = sv(k);
+    var input = type === 'area'
+      ? '<textarea data-s="' + k + '" rows="2">' + esc(v) + '</textarea>'
+      : '<input type="text" data-s="' + k + '"' + (type === 'tel' ? ' inputmode="tel"' : type === 'url' ? ' inputmode="url" autocapitalize="off"' : '') + ' value="' + esc(v) + '">';
+    return '<label class="f">' + label + '</label>' + input + (hint ? '<p class="hint">' + hint + '</p>' : '');
+  }
+  function swatches(k, list) {
+    var v = String(sv(k)).toLowerCase();
+    return '<div class="swatches">' + list.map(function (c) {
+      return '<button class="sw' + (c === v ? ' on' : '') + '" data-sw="' + k + '" data-c="' + c + '" style="background:' + c + '" aria-label="' + c + '"></button>';
+    }).join('') + '<input type="color" data-color="' + k + '" value="' + esc(v) + '" style="width:44px;height:44px;padding:0;border:2px solid var(--border);background:none"></div>';
+  }
+
+  function renderSettings() {
+    var bg = sv('heroImage');
+    $('tabSettings').innerHTML =
+      '<section class="set-group"><h3>Заказы</h3>' +
+        field('whatsapp', 'Номер WhatsApp для заказов', 'tel', 'Только цифры с кодом страны, например 77009000498. На этот номер приходят заказы из корзины.') +
+        field('orderGreeting', 'Первая строка заказа в WhatsApp', 'text') +
+        field('orderNote', 'Подсказка в карточке товара', 'area') +
+        field('currency', 'Валюта', 'text') +
+      '</section>' +
+      '<section class="set-group"><h3>Первый экран и фон</h3>' +
+        '<div class="hero-prev" id="heroPrev"><div class="ov" id="prevOv"></div><span class="tg" id="prevTag"></span><span class="t"><span id="prevT1" style="color:var(--primary)"></span> <span id="prevT2"></span></span><span class="tx" id="prevTx"></span></div>' +
+        '<div class="photo-btns"><button class="btn" id="bgPick">🖼 Сменить фон</button><button class="btn" id="bgReset">Вернуть фото команды</button></div>' +
+        '<label class="f">Затемнение фона: <b id="darkVal">' + sv('heroDarkness') + '%</b></label><input type="range" min="0" max="95" step="1" data-range="heroDarkness" value="' + sv('heroDarkness') + '">' +
+        '<label class="check"><input type="checkbox" data-check="heroMotion"' + (sv('heroMotion') ? ' checked' : '') + '> Медленное приближение фона</label>' +
+        field('heroTag', 'Плашка над заголовком', 'text', 'Оставьте пустым, чтобы убрать плашку.') +
+        '<div class="row2"><div>' + field('heroTitle1', 'Заголовок (красная часть)', 'text') + '</div><div>' + field('heroTitle2', 'Заголовок (белая часть)', 'text') + '</div></div>' +
+        field('heroText', 'Текст под заголовком', 'area') +
+      '</section>' +
+      '<section class="set-group"><h3>Цвета</h3>' +
+        '<label class="f">Главный цвет (кнопки, линии)</label>' + swatches('accent', ACCENTS) +
+        '<label class="f">Цвет фона страницы</label>' + swatches('pageBg', BGS) +
+      '</section>' +
+      '<section class="set-group"><h3>Каталог</h3>' +
+        field('catalogTitle', 'Заголовок каталога', 'text') +
+        '<label class="check"><input type="checkbox" data-check="showOutOfStock"' + (sv('showOutOfStock') !== false ? ' checked' : '') + '> Показывать товары, которых нет в наличии</label>' +
+      '</section>' +
+      '<section class="set-group"><h3>Ссылки и подвал</h3>' +
+        '<div class="row2"><div>' + field('link1Title', 'Кнопка 1: текст', 'text') + '</div><div>' + field('link1Url', 'Кнопка 1: ссылка', 'url') + '</div></div>' +
+        '<div class="row2"><div>' + field('link2Title', 'Кнопка 2: текст', 'text') + '</div><div>' + field('link2Url', 'Кнопка 2: ссылка', 'url') + '</div></div>' +
+        field('instagram', 'Instagram', 'url', 'Оставьте пустым, чтобы убрать ссылку.') +
+        field('footerText', 'Текст в подвале', 'text') +
+      '</section>' +
+      '<button class="btn block" id="resetSettings">Сбросить все настройки по умолчанию</button>';
+    updatePreview();
+  }
+
+  function updatePreview() {
+    if (!$('heroPrev')) return;
+    var img = sv('heroImage'), src = img ? (state.newImages[img] || ('../' + img)) : '';
+    $('heroPrev').style.backgroundImage = src ? 'url("' + src + '")' : 'none';
+    $('prevOv').style.opacity = (Number(sv('heroDarkness')) || 0) / 100;
+    $('prevTag').textContent = sv('heroTag'); $('prevTag').hidden = !sv('heroTag');
+    $('prevT1').textContent = sv('heroTitle1'); $('prevT2').textContent = sv('heroTitle2'); $('prevTx').textContent = sv('heroText');
+    $('heroPrev').style.backgroundColor = sv('pageBg');
+    document.documentElement.style.setProperty('--primary', sv('accent'));
+  }
+
+  $('tabSettings').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.s) setS(t.dataset.s, t.dataset.s === 'whatsapp' ? t.value.replace(/[^\d]/g, '') : t.value);
+    if (t.dataset.range) { setS(t.dataset.range, Number(t.value)); $('darkVal').textContent = t.value + '%'; }
+    if (t.dataset.color) { setS(t.dataset.color, t.value); t.parentNode.querySelectorAll('.sw').forEach(function (b) { b.classList.toggle('on', b.dataset.c === t.value); }); }
+  });
+  $('tabSettings').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.check) setS(t.dataset.check, t.checked);
+    if (t.dataset.s === 'whatsapp') t.value = sv('whatsapp');
+  });
+  $('tabSettings').addEventListener('click', function (e) {
+    var sw = e.target.closest('[data-sw]');
+    if (sw) { setS(sw.dataset.sw, sw.dataset.c); renderSettings(); return; }
+    if (e.target.id === 'bgPick') $('pickBg').click();
+    if (e.target.id === 'bgReset') { setS('heroImage', D.heroImage); }
+    if (e.target.id === 'resetSettings' && confirm('Вернуть все настройки сайта по умолчанию? Товары не изменятся.')) { state.data.settings = {}; markDirty(); renderSettings(); }
+  });
+  $('pickBg').onchange = function (e) {
+    var file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var s = Math.min(1, 1800 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var webp = c.toDataURL('image/webp', 0.78), ok = webp.indexOf('data:image/webp') === 0;
+      var path = 'images/bg-' + Date.now().toString(36) + (ok ? '.webp' : '.jpg');
+      state.newImages[path] = ok ? webp : c.toDataURL('image/jpeg', 0.82);
+      URL.revokeObjectURL(url); setS('heroImage', path);
+    };
+    img.onerror = function () { alert('Не удалось открыть фото. Попробуйте другое.'); };
+    img.src = url;
+  };
+
+  $('tabs').onclick = function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('active', x === b); });
+    $('tabProducts').hidden = b.dataset.tab !== 'products'; $('tabSettings').hidden = b.dataset.tab !== 'settings';
+    window.scrollTo(0, 0);
+  };
+
   // ---------- Сохранение ----------
   function json() { return JSON.stringify(state.data, null, 2) + '\n'; }
 
@@ -264,6 +375,7 @@
     if (bad.length) { setStatus('У каждого товара нужны название и фото', 'err'); return; }
     $('saveBtn').disabled = true;
     var used = {}; state.data.products.forEach(function (p) { used[p.image] = true; });
+    if (state.data.settings && state.data.settings.heroImage) used[state.data.settings.heroImage] = true;
     var uploads = Object.keys(state.newImages).filter(function (k) { return used[k]; });
     var chain = Promise.resolve(), n = 0;
     uploads.forEach(function (path) {
@@ -274,9 +386,10 @@
     });
     chain.then(function () {
       setStatus('Сохраняю…');
+      if (state.data.settings && !Object.keys(state.data.settings).length) delete state.data.settings;
       return gh('products.json', { method: 'PUT', body: JSON.stringify({ message: 'Обновление каталога', content: b64encode(json()), sha: state.sha, branch: G.branch }) });
     }).then(function (r) {
-      state.sha = r.content.sha; state.dirty = false; $('savebar').classList.remove('dirty');
+      state.sha = r.content.sha; state.dirty = false; state.data.settings = state.data.settings || {}; $('savebar').classList.remove('dirty');
       uploads.forEach(function (k) { delete state.newImages[k]; });
       setStatus('Сохранено ✓ На сайте через 1–2 мин', 'ok');
     }).catch(function (e) {
