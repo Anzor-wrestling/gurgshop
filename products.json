@@ -122,5 +122,8 @@
       "image": "images/helmet-venum-white.webp",
       "inStock": false
     }
-  ]
+  ],
+  "settings": {
+    "heroDarkness": 72
+  }
 }
